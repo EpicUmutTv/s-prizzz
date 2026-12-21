@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#ffb3d1">
+<title>Senin için bir hediye 🎁</title>
+<meta name="claude:search" content="Mobil uyumlu küçük bir hediye kutusu sayfası. Kutuya üç kez dokunulunca kapak uçar, konfeti ve kalpler yağar ve sevgi dolu bir teşekkür mesajı görünür. Pembe tonlarda, sevimli bir sürpriz kartı gibi.">
+<style>
+:root{--bg1:#ffd6e7;--bg2:#ffb3d1;--box:#ff4f8b;--boxd:#d92f6c;--ribbon:#fff3a8;--ribbond:#f5c518;--ink:#5a1033}
+@media (prefers-color-scheme:dark){:root{--bg1:#3a0f2a;--bg2:#5e1740;--ink:#ffe3ef}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;-webkit-text-size-adjust:100%}
+body{height:100vh;height:100dvh;position:fixed;inset:0;font-family:ui-rounded,"Nunito","Segoe UI",system-ui,sans-serif;background:radial-gradient(circle at 50% 30%,var(--bg1),var(--bg2));color:var(--ink);overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:calc(env(safe-area-inset-top) + 12px) 20px calc(env(safe-area-inset-bottom) + 12px);touch-action:manipulation;user-select:none;-webkit-user-select:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+#hint{font-size:clamp(1.05rem,4.6vw,1.3rem);font-weight:700;min-height:2.8em;margin:0 0 18px;transition:opacity .3s}
+#stage{position:relative;width:min(72vw,300px,42vh);width:min(72vw,300px,42dvh);aspect-ratio:1;cursor:pointer;touch-action:manipulation}
+.box{position:absolute;left:8%;right:8%;bottom:4%;height:58%;background:linear-gradient(90deg,var(--boxd),var(--box) 30%,var(--box) 70%,var(--boxd));border-radius:6px 6px 14px 14px;box-shadow:0 18px 30px rgba(120,0,50,.3)}
+.box::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:18%;transform:translateX(-50%);background:linear-gradient(90deg,var(--ribbond),var(--ribbon),var(--ribbond))}
+.lid{position:absolute;left:3%;right:3%;bottom:60%;height:20%;background:linear-gradient(90deg,var(--boxd),var(--box) 30%,var(--box) 70%,var(--boxd));border-radius:10px;box-shadow:0 6px 10px rgba(120,0,50,.25);transition:transform .9s cubic-bezier(.3,-0.4,.6,1),opacity .9s;transform-origin:50% 100%}
+.lid::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:17%;transform:translateX(-50%);background:linear-gradient(90deg,var(--ribbond),var(--ribbon),var(--ribbond))}
+.bow{position:absolute;left:50%;top:-62%;width:60%;height:70%;transform:translateX(-50%);z-index:2}
+.bow i{position:absolute;top:10%;width:46%;height:70%;border:7px solid var(--ribbond);background:var(--ribbon);border-radius:60% 60% 60% 60%/70% 70% 40% 40%}
+.bow i:first-child{left:0;transform:rotate(-30deg)}
+.bow i:nth-child(2){right:0;transform:rotate(30deg)}
+.bow b{position:absolute;left:50%;top:48%;width:22%;aspect-ratio:1;transform:translateX(-50%);background:var(--ribbond);border-radius:50%;z-index:3}
+.lidwrap{position:absolute;inset:0;transition:transform .9s cubic-bezier(.3,-0.4,.6,1),opacity .9s}
+.open .lidwrap{transform:translate(40%,-170%) rotate(35deg);opacity:0}
+.shake1{animation:s1 .4s}
+.shake2{animation:s2 .45s}
+@keyframes s1{20%{transform:rotate(-5deg)}40%{transform:rotate(5deg)}60%{transform:rotate(-4deg)}80%{transform:rotate(3deg)}}
+@keyframes s2{15%{transform:rotate(-9deg) scale(1.05)}35%{transform:rotate(9deg) scale(1.08)}55%{transform:rotate(-8deg) scale(1.05)}75%{transform:rotate(6deg)}}
+.glow{position:absolute;left:50%;bottom:40%;width:70%;aspect-ratio:1;transform:translateX(-50%) scale(0);background:radial-gradient(circle,#fff 0,rgba(255,255,255,0) 70%);opacity:0;transition:all .8s .2s}
+.open .glow{transform:translateX(-50%) scale(2.2);opacity:.9}
+#dots{margin-top:22px;display:flex;gap:10px;height:14px;transition:opacity .4s}
+#dots span{width:16px;height:16px;border-radius:50%;border:2px solid var(--box);transition:.25s}
+#dots span.on{background:var(--box);transform:scale(1.2)}
+#msg{position:absolute;left:0;right:0;top:50%;padding:0 22px;max-height:100%;opacity:0;pointer-events:none;transform:translateY(-40%) scale(.9);transition:all .9s .6s cubic-bezier(.2,1.2,.4,1)}
+#msg.show{opacity:1;transform:translateY(-50%) scale(1)}
+#msg .card{background:rgba(255,255,255,.85);color:#5a1033;border-radius:28px;padding:34px 24px;box-shadow:0 20px 50px rgba(120,0,50,.25);max-width:420px;margin:0 auto}
+#msg h1{font-size:clamp(1.25rem,6vw,1.6rem);line-height:1.35;margin:0 0 14px}
+#msg p{font-size:clamp(1.5rem,7.5vw,1.9rem);font-weight:800;margin:0;color:#e0286c}
+.heart{position:fixed;bottom:-40px;will-change:transform;pointer-events:none;animation:up linear forwards;z-index:5}
+@keyframes up{to{transform:translateY(-120vh) rotate(25deg);opacity:0}}
+.conf{position:fixed;top:45%;left:50%;width:9px;height:14px;pointer-events:none;z-index:6}
+#stage.gone{pointer-events:none}
+.fade{opacity:0;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="hint">Sana küçük bir hediyem var 🎁<br>Dokun!</div>
+<div id="stage" role="button" aria-label="Hediye kutusu">
+  <div class="glow"></div>
+  <div class="box"></div>
+  <div class="lidwrap">
+    <div class="lid"><div class="bow"><i></i><i></i><b></b></div></div>
+  </div>
+</div>
+<div id="dots"><span></span><span></span><span></span></div>
+
+<div id="msg"><div class="card">
+  <h1>Bana Güvenip bu linki açtığın için teşekkürler!</h1>
+  <p>Seni seviyorum :3</p>
+</div></div>
+
+<script>
+(function(){
+  var stage=document.getElementById('stage'),hint=document.getElementById('hint'),
+      dots=document.querySelectorAll('#dots span'),msg=document.getElementById('msg'),
+      n=0,done=false;
+  var hints=['Bir kez daha! 👀','Son bir kez! 🎀'];
+  function shake(c){stage.classList.remove('shake1','shake2');void stage.offsetWidth;stage.classList.add(c)}
+  function heart(){
+    var h=document.createElement('div');h.className='heart';
+    h.textContent=['💖','💗','💕','🩷','💝'][Math.random()*5|0];
+    h.style.left=Math.random()*100+'vw';
+    h.style.fontSize=(18+Math.random()*26)+'px';
+    h.style.animationDuration=(3+Math.random()*3)+'s';
+    document.body.appendChild(h);setTimeout(function(){h.remove()},6500);
+  }
+  function confetti(){
+    var cols=['#ff4f8b','#ffd23f','#6ee7ff','#9b7bff','#7dffa1','#fff'];
+    for(var i=0;i<70;i++){
+      var c=document.createElement('div');c.className='conf';
+      c.style.background=cols[i%cols.length];
+      document.body.appendChild(c);
+      var a=Math.random()*Math.PI*2,d=120+Math.random()*180;
+      c.animate([
+        {transform:'translate(0,0) rotate(0)',opacity:1},
+        {transform:'translate('+Math.cos(a)*d+'px,'+(Math.sin(a)*d-80)+'px) rotate('+Math.random()*720+'deg)',opacity:1,offset:.5},
+        {transform:'translate('+Math.cos(a)*d*1.2+'px,'+(Math.sin(a)*d+300)+'px) rotate('+Math.random()*1080+'deg)',opacity:0}
+      ],{duration:1800+Math.random()*900,easing:'ease-out'}).onfinish=(function(el){return function(){el.remove()}})(c);
+    }
+  }
+  function tap(){
+    if(done)return;
+    n++;dots[n-1].classList.add('on');
+    if(n===1){shake('shake1');hint.innerHTML=hints[0]}
+    else if(n===2){shake('shake2');hint.innerHTML=hints[1]}
+    else{
+      done=true;stage.classList.add('open','gone');
+      hint.classList.add('fade');document.getElementById('dots').classList.add('fade');
+      confetti();
+      setTimeout(function(){stage.classList.add('fade');msg.classList.add('show')},900);
+      var k=0;var t=setInterval(function(){heart();heart();if(++k>40)clearInterval(t)},160);
+    }
+    try{navigator.vibrate&&navigator.vibrate(n<3?30:[40,40,80])}catch(e){}
+  }
+  stage.addEventListener('click',tap);
+})();
+</script>
+</body>
+</html>
